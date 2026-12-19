@@ -52,6 +52,32 @@ class MemoryContext:
     error: str | None = None
 
 
+def _extract_based_on_facts(based_on: Any, limit: int = 8) -> list[str]:
+    """Normalize ReflectBasedOn (or list) into readable fact strings."""
+    if based_on is None:
+        return []
+    if isinstance(based_on, list):
+        items = based_on
+    else:
+        items = [
+            *(getattr(based_on, "memories", None) or []),
+            *(getattr(based_on, "mental_models", None) or []),
+            *(getattr(based_on, "directives", None) or []),
+        ]
+    facts: list[str] = []
+    for item in items[:limit]:
+        text = (
+            getattr(item, "text", None)
+            or getattr(item, "content", None)
+            or getattr(item, "name", None)
+            or (item.get("text") if isinstance(item, dict) else None)
+            or str(item)
+        )
+        if text:
+            facts.append(str(text))
+    return facts
+
+
 class HindsightMemoryService:
     """Wraps Hindsight Cloud (aretain / arecall / areflect) for Engineering & DevOps learning."""
 
@@ -167,12 +193,7 @@ class HindsightMemoryService:
                 include_facts=True,
             )
             reflection_text = (getattr(reflect_resp, "text", "") or "").strip()
-            based_on = getattr(reflect_resp, "based_on", None)
-            if isinstance(based_on, list):
-                for fact in based_on[:8]:
-                    text = getattr(fact, "text", None) or (fact.get("text") if isinstance(fact, dict) else str(fact))
-                    if text:
-                        reflection_facts.append(str(text))
+            reflection_facts = _extract_based_on_facts(getattr(reflect_resp, "based_on", None), limit=8)
         except Exception as exc:  # noqa: BLE001
             logger.warning("Hindsight reflect failed: %s", exc)
             errors.append(f"reflect failed: {exc}")
@@ -286,11 +307,7 @@ class HindsightMemoryService:
                 budget="mid",
                 include_facts=True,
             )
-            facts: list[str] = []
-            for fact in (getattr(resp, "based_on", None) or [])[:10]:
-                text = getattr(fact, "text", None) or (fact.get("text") if isinstance(fact, dict) else str(fact))
-                if text:
-                    facts.append(str(text))
+            facts = _extract_based_on_facts(getattr(resp, "based_on", None), limit=10)
             return {
                 "ok": True,
                 "answer": (getattr(resp, "text", "") or "").strip(),
