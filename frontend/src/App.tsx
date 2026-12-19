@@ -38,7 +38,7 @@ function inferServiceFromText(text: string): string {
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem("kestrel-theme");
+    const saved = localStorage.getItem("outagevault-theme");
     return saved === "light" ? "light" : "dark";
   });
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -86,7 +86,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("kestrel-theme", theme);
+    localStorage.setItem("outagevault-theme", theme);
   }, [theme]);
 
   async function refreshAll(preferId?: string) {
@@ -346,8 +346,8 @@ export default function App() {
       <aside className={`sidebar ${sidebarCollapsed ? "collapsed" : ""}`}>
         <div className="sidebar-top">
           <div className="brand-lockup">
-            <div className="brand-icon">K</div>
-            <span>Kestrel SRE</span>
+            <div className="brand-icon">OV</div>
+            <span>OutageVault</span>
           </div>
           <button
             type="button"
@@ -1004,7 +1004,7 @@ export default function App() {
                 <div>
                   <h2 style={{ margin: 0, fontSize: 22 }}>Agent Learning Curve</h2>
                   <p style={{ margin: "4px 0 0", color: "var(--text-secondary)" }}>
-                    How Kestrel evolves from generic cold-start replies to institutional Engineering &amp; DevOps
+                    How OutageVault evolves from generic cold-start replies to institutional Engineering &amp; DevOps
                     mastery via Hindsight.
                   </p>
                 </div>

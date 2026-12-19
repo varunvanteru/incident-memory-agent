@@ -1,8 +1,8 @@
-# Kestrel SRE — Engineering & DevOps Agent with Hindsight Memory
+# OutageVault — Engineering & DevOps Agent with Hindsight Memory
 
 An AI-powered **Incident Response & DevOps Pipeline Agent** built for **HackwithHyderabad 4.0** using **Hindsight** (`hindsight-client`) and **Groq** (`openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b`).
 
-Instead of giving stateless, generic advice that forgets yesterday's outages, Kestrel SRE remembers past incidents, recalls what fixes worked vs. failed, predicts CI/CD deploy risks, and adapts to your engineering team's preferences over time.
+Instead of giving stateless, generic advice that forgets yesterday's outages, OutageVault remembers past incidents, recalls what fixes worked vs. failed, predicts CI/CD deploy risks, and adapts to your engineering team's preferences over time.
 
 ---
 
